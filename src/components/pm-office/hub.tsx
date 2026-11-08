@@ -10,7 +10,8 @@
 // ============================================================
 
 import { useState } from 'react'
-import { useBi, useL } from '@/lib/pm-i18n'
+import { useBi, useL, useLang } from '@/lib/pm-i18n'
+import { theoryOf } from '@/lib/pm-lectures'
 import {
   ACTS,
   BADGES,
@@ -38,6 +39,7 @@ export default function OfficeHub({
 }) {
   const t = useL()
   const B = useBi()
+  const lang = useLang()
 
   const rank = rankFor(progress.xp)
   const nxt = nextRank(progress.xp)
@@ -205,6 +207,12 @@ export default function OfficeHub({
           <span className="text-[11px] text-stone-400">
             {t('15 семінарів · 2 бос-файти · капстоун · симулятор екзамену', '15 seminars · 2 boss fights · capstone · exam simulator')}
           </span>
+          <a
+            href={`/lektsii?lang=${lang}`}
+            className="rounded-lg bg-[#15857A] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#0E6B62]"
+          >
+            📖 {t('Лекції курсу', 'Course lectures')}
+          </a>
         </div>
         <div className="space-y-5">
           {ACTS.map((act) => (
@@ -248,6 +256,15 @@ export default function OfficeHub({
                             <span className="rounded-lg bg-white px-2 py-1 text-[11px] font-semibold text-stone-500 ring-1 ring-stone-200">
                               {row.points} {row.points === 1 ? t('бал', 'pt') : t('бали', 'pts')}
                             </span>
+                          )}
+                          {row.gameId && theoryOf(row.gameId) !== null && (
+                            <a
+                              href={`/lektsii/${theoryOf(row.gameId!)}?lang=${lang}`}
+                              title={t('Теорія до цього кейса', 'Theory for this case')}
+                              className="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#15857A] ring-1 ring-[#15857A]/40 transition hover:bg-[#15857A]/10"
+                            >
+                              📖 {t('Теорія', 'Theory')}
+                            </a>
                           )}
                           {playable ? (
                             <button
