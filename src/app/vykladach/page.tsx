@@ -48,7 +48,7 @@ type SortMode = 'added' | 'xp' | 'name'
 export default function VykladachPage() {
   const t = useL()
   const B = useBi()
-  useTitle('Кабінет викладача — Проєктний офіс громади', 'Lecturer console — Community PM Office')
+  useTitle('Кабінет викладача — Проєктний офіс громади · проф. Орлова О.В.', 'Lecturer console — Community PM Office · Prof. Orlov O.V.')
 
   const [pinOk, setPinOk] = useState(false)
   const [pinDraft, setPinDraft] = useState('')
@@ -582,6 +582,9 @@ export default function VykladachPage() {
             'Відомість зберігається лише у вашому браузері (localStorage) — без сервера й передачі третім сторонам. Коди звітів самозвітовані студентами.',
             'The mark sheet is stored only in your browser (localStorage) — no server, no third-party transfer. Report codes are self-reported by students.',
           )}
+        </p>
+        <p className="mt-2 font-semibold text-white/80">
+          🎓 {t('Автор курсу й розробник — професор Орлов О.В.', 'Course author and developer — Prof. Orlov O.V.')}
         </p>
       </footer>
     </div>

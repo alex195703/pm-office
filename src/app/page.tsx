@@ -34,8 +34,8 @@ type View = 'office' | string // 'office' | id кейса ('g1'…'g15','kr1','k
 export default function PmOfficeApp() {
   const t = useL()
   useTitle(
-    'Проєктний офіс відновлення громади — ситуаційний тренажер',
-    'Community Recovery Project Office — a situational training simulator',
+    'Проєктний офіс відновлення громади — ситуаційний тренажер професора Орлова О.В.',
+    'Community Recovery Project Office — a situational training simulator by Prof. Orlov O.V.',
   )
 
   const [view, setView] = useState<View>('office')
@@ -237,6 +237,9 @@ export default function PmOfficeApp() {
             'Студентам: код звіту викладачу — у розділі «Профіль студента» нижче.',
             'Students: the report code for the lecturer is in the “Student profile” section below.',
           )}
+        </p>
+        <p className="mt-2 font-semibold text-white/80">
+          🎓 {t('Автор курсу й розробник — професор Орлов О.В.', 'Course author and developer — Prof. Orlov O.V.')}
         </p>
       </footer>
     </div>
