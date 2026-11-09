@@ -207,12 +207,20 @@ export default function OfficeHub({
           <span className="text-[11px] text-stone-400">
             {t('15 семінарів · 2 бос-файти · капстоун · симулятор екзамену', '15 seminars · 2 boss fights · capstone · exam simulator')}
           </span>
-          <a
-            href={`/lektsii?lang=${lang}`}
-            className="rounded-lg bg-[#15857A] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#0E6B62]"
-          >
-            📖 {t('Лекції курсу', 'Course lectures')}
-          </a>
+          <span className="flex flex-wrap items-center gap-2">
+            <a
+              href={`/lektsii?lang=${lang}`}
+              className="rounded-lg bg-[#15857A] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#0E6B62]"
+            >
+              📖 {t('Лекції курсу', 'Course lectures')}
+            </a>
+            <a
+              href={`/ekzamen?lang=${lang}`}
+              className="rounded-lg bg-[#FF6A3B] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#E55528]"
+            >
+              🎓 {t('Симулятор екзамену', 'Exam simulator')}
+            </a>
+          </span>
         </div>
         <div className="space-y-5">
           {ACTS.map((act) => (
