@@ -2,13 +2,12 @@
 // СИМУЛЯТОР ЕКЗАМЕНУ — БАНК ПИТАНЬ
 // ------------------------------------------------------------
 // Окремий модуль даних для сторінки /ekzamen (не залежить від
-// карʼєрних кейсів). Три частини банку:
-//   MCQ_BANK    — закриті тестові питання (по 3 на кожну з
-//                 16 лекцій курсу) — частина А білету й
-//                 «Швидкий прогін»;
-//   STRONG_BANK — питання «яка відповідь вища» (структура
-//                 сильної відповіді) — частина Б;
-//   PRACT_BANK  — практичні кейс-завдання (decision) — частина В.
+// карʼєрних кейсів). Банк тестових питань для «Швидкого
+// прогону»: MCQ_BANK — закриті питання (по 3 на кожну з 16
+// лекцій курсу). Структура білету за методичкою (2 теоретичні
+// питання + 1 практичне завдання = 50 балів) і 30 друкованих
+// білетів — в exam-tickets.ts (дані 1:1 з друкованого комплекту
+// і ключа викладача).
 // Усі поля двомовні (uk/en) — мова через useBi (pm-i18n).
 // Питання сформульовані за темами лекцій курсу
 // «Проєктний офіс громади» (pm-lectures-src) і не дублюють
@@ -1228,20 +1227,25 @@ export function buildTicket(no: number): ExamTicket {
 
 // ---------------- ШКАЛИ ОЦІНЮВАННЯ ----------------
 
-/** ECTS (орієнтовна мапа: уточнюйте у викладача дисципліни) */
+/** ECTS підсумкової оцінки — за таблицею 5 робочої програми
+ *  (методичка викладача, розд. 4.4): підсумкова оцінка складається
+ *  з попередніх балів поточного контролю (до 50) та оцінки за
+ *  екзамен (до 50). Допуск до екзамену — від 21 бала. */
 export function ectsOf(pct: number): { grade: string; labelUk: string; labelEn: string } {
-  if (pct >= 95) return { grade: 'A', labelUk: 'відмінно', labelEn: 'excellent' }
-  if (pct >= 85) return { grade: 'B', labelUk: 'дуже добре', labelEn: 'very good' }
-  if (pct >= 75) return { grade: 'C', labelUk: 'добре', labelEn: 'good' }
-  if (pct >= 65) return { grade: 'D', labelUk: 'задовільно', labelEn: 'satisfactory' }
-  if (pct >= 60) return { grade: 'E', labelUk: 'достатньо', labelEn: 'sufficient' }
-  if (pct >= 35) return { grade: 'FX', labelUk: 'не зараховано (повторне проходження)', labelEn: 'failed (retake possible)' }
-  return { grade: 'F', labelUk: 'не зараховано', labelEn: 'failed' }
+  if (pct >= 90) return { grade: 'A', labelUk: 'відмінно', labelEn: 'excellent' }
+  if (pct >= 80) return { grade: 'B', labelUk: 'добре', labelEn: 'good' }
+  if (pct >= 70) return { grade: 'C', labelUk: 'добре', labelEn: 'good' }
+  if (pct >= 66) return { grade: 'D', labelUk: 'задовільно', labelEn: 'satisfactory' }
+  if (pct >= 60) return { grade: 'E', labelUk: 'задовільно', labelEn: 'satisfactory' }
+  if (pct >= 21) return { grade: 'FX', labelUk: 'незадовільно, з можливістю перескладання', labelEn: 'fail, retake possible' }
+  return { grade: 'F', labelUk: 'незадовільно, з обов\'язковим повторним вивченням дисципліни', labelEn: 'fail, course must be repeated' }
 }
 
 /** Внесок білету в екзаменаційні бали дисципліни:
  *  бальна шкала дисципліни = 30 семінари + 10 КР + 10 індивідуальні
- *  + 50 екзамен. Білет на 100 балів дає половину суми (0–50). */
+ *  + 50 екзамен. Білет старого зразка (100 балів) давав половину
+ *  суми; друкований білет (exam-tickets.ts, 50 балів) зараховується
+ *  в екзамен прямо. */
 export function disciplineContribution(pct: number): number {
   return Math.round(pct / 2)
 }
