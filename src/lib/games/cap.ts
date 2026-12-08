@@ -26,8 +26,8 @@ export const CAP: ScenarioDef = {
         {
           t: 'p',
           text: {
-            uk: 'Дванадцять кейсів позаду: ви вмієте відрізняти проєкт від рутини, вести його крізь фази, зважувати цінність, рахувати NPV, планувати, збирати WBS, знаходити критичний шлях, говорити з громадою, збирати досьє і керувати ризиками. Час застосувати все одразу: перед вами заявка на фінансування вашого проєкту відбудови.',
-            en: 'Twelve cases behind you: you can tell a project from routine, take it through phases, weigh value, compute NPV, plan, build a WBS, find the critical path, talk to the community, assemble a dossier and manage risks. Time to use it all at once: before you is an application for funding your own recovery project.',
+            uk: 'П\'ятнадцять кейсів позаду: ви вмієте відрізняти проєкт від рутини, вести його крізь фази, зважувати цінність, рахувати NPV, планувати, збирати WBS, знаходити критичний шлях, говорити з громадою, збирати досьє і керувати ризиками. Час застосувати все одразу: перед вами заявка на фінансування вашого проєкту відбудови.',
+            en: 'Fifteen cases behind you: you can tell a project from routine, take it through phases, weigh value, compute NPV, plan, build a WBS, find the critical path, talk to the community, assemble a dossier and manage risks. Time to use it all at once: before you is an application for funding your own recovery project.',
           },
         },
         {

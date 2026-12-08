@@ -375,8 +375,8 @@ export const ACTS: Act[] = [
         theme: { uk: 'Вартість грошей у часі', en: 'Time value of money' },
         game: { uk: '«Дисконт-дуель»', en: '“Discount Duel”' },
         mechanic: {
-          uk: 'Компаундування і дисконтування на таймері, інфляційна премія',
-          en: 'Compounding and discounting against the clock, inflation premium',
+          uk: 'Компаундування і дисконтування, інфляційна премія',
+          en: 'Compounding and discounting, inflation premium',
         },
         points: 1,
         gameId: 'g4',

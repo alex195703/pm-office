@@ -336,6 +336,13 @@ function QuizView({
   const [pick, setPick] = useState<number | null>(null)
   const q = st.questions[qIdx]
   const answered = pick !== null
+  // варіанти показуються перемішаними: правильна відповідь не завжди перша.
+  // Порядок детермінований (id кейса + стейджа + номер питання) — стабільний
+  // між рендерами, без гідратаційних стрибків; pick — позиція на екрані.
+  const order = useMemo(
+    () => shuffledFor(def.id + st.id + ':q' + qIdx, q.options.length),
+    [def.id, st.id, qIdx, q],
+  )
   return (
     <div className="space-y-4">
       <div className="rounded-2xl bg-white p-5 ring-1 ring-stone-200">
@@ -347,12 +354,13 @@ function QuizView({
       </div>
 
       <div className="space-y-2">
-        {q.options.map((opt, i) => {
+        {order.map((oi, i) => {
+          const opt = q.options[oi]
           const picked = pick === i
-          const isCorrect = i === q.correct
+          const isCorrect = oi === q.correct
           return (
             <button
-              key={i}
+              key={oi}
               onClick={() => {
                 if (answered) return
                 setPick(i)

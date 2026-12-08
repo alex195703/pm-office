@@ -326,8 +326,8 @@ export default function SortGame({
             </button>
             <span className="text-xs text-stone-500">
               {t(
-                'До 215 XP · ~25 хвилин · без помилок — бейдж «Концептор»',
-                'Up to 215 XP · ~25 minutes · no mistakes — the “Concept Keeper” badge',
+                'До 220 XP · ~25 хвилин · без помилок — бейдж «Концептор»',
+                'Up to 220 XP · ~25 minutes · no mistakes — the “Concept Keeper” badge',
               )}
             </span>
           </div>
