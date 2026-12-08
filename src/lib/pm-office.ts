@@ -309,7 +309,7 @@ export interface MapRow {
   theme: Bi
   game: Bi
   mechanic: Bi
-  points: number | null // семінарські бали програми
+  points: number | null // вага семінарської механіки; облік РП — рівномірно 2 бали/заняття (15×2 = 30)
   gameId?: string // id побудованої гри
 }
 
